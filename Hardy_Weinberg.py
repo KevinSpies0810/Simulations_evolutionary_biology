@@ -2,6 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 def parents(n: int):
+    """Returns a parent population of size n containing
+    only homozygous individuals in equal parts."""
     population = []
     for i in range(0,n):
         if i < int(n/2):
@@ -12,6 +14,8 @@ def parents(n: int):
 
 
 def F1(parents: list):
+    """Returns an F1-generation of size n. Allele are distributed through
+    random paring of parents"""
     children = []
     while len(children) != len(parents):
         parent1 = parents[np.random.randint(0, len(parents))]
@@ -20,20 +24,25 @@ def F1(parents: list):
         children.append(child)
     return children
 
+
+def frequency_count(children: list):
+    """Returns a dictionary containing the frequency
+    of the allele combinations in a given population"""
+    AA = 0
+    Aa_aA = 0
+    aa = 0
+    pop_size = len(children)
+    for child in children:
+        if child == "AA":
+            AA += 1
+        elif child == "Aa" or child == "aA":
+            Aa_aA += 1
+        elif child == "aa":
+            aa += 1
+    return {"AA": AA/pop_size, "Aa_aA": Aa_aA/pop_size, "aa": aa/pop_size}
+
+
 parent = ["Aa"] * 100
 f1_gen = F1(parent)
-
-AA = 0
-Aa_aA = 0
-aa = 0
-pop_size = len(f1_gen)
-
-for child in f1_gen:
-    if child == "AA":
-        AA += 1
-    elif child == "Aa" or child == "aA":
-        Aa_aA += 1
-    elif child == "aa":
-        aa += 1
-print(AA/pop_size, Aa_aA/pop_size, aa/pop_size)
+print(frequency_count(f1_gen))
 
