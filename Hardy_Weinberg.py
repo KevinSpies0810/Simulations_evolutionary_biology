@@ -42,12 +42,6 @@ def frequency_count(children: list):
     return {"AA": AA/pop_size, "Aa_aA": Aa_aA/pop_size, "aa": aa/pop_size}
 
 
-def p_frequency(children):
-    frequencies = frequency_count(children)
-    p = frequencies["AA"] + 0.5 * frequencies["Aa_aA"]
-    return p
-
-
 def run_simulation(parents, n_generations: int):
     frequencies = []
     frequencies.append(frequency_count(parents))
@@ -57,14 +51,32 @@ def run_simulation(parents, n_generations: int):
         parents = child_gen
     return frequencies
 
-y = []
-for entry in run_simulation(parents(100), 400):
 
-    y.append(entry["AA"] + 0.5 * entry["Aa_aA"])
-pl.plot(range(len(y)), y)
-pl.show()
+def plot_data(frequencies):
+    y_values = [entry["AA"] + 0.5*entry["Aa_aA"] for entry in frequencies]
+    x_values = range(len(y_values))
+    pl.plot(x_values, y_values)
+    pl.ylim(0,1)
+    pl.xlabel("N Generations")
+    pl.ylabel("Allele frequency p")
+    pl.grid()
+    pl.show()
 
+print("0 for exiting interface")
+while True:
+    num_parents = int(input("Number of individuals in the first generation: "))
+    if num_parents < 0:
+        print("invalid input")
+        continue
+    if num_parents == 0:
+        print("exiting...")
+        break
+    parent_gen = parents(num_parents)
+    num_simsteps = int(input("Number of generations to be simulated: "))
 
+    f_after_n_gens = run_simulation(parent_gen, num_simsteps)
+    plot_data(f_after_n_gens)
+    
 
 
 
