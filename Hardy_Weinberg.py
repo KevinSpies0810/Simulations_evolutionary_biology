@@ -1,5 +1,5 @@
 import numpy as np
-import matplotlib.pyplot as plt
+import pylab as pl
 
 def parents(n: int):
     """Returns a parent population of size n containing
@@ -13,7 +13,7 @@ def parents(n: int):
     return population
 
 
-def F1(parents: list):
+def next_generation(parents: list):
     """Returns an F1-generation of size n. Allele are distributed through
     random paring of parents"""
     children = []
@@ -42,7 +42,29 @@ def frequency_count(children: list):
     return {"AA": AA/pop_size, "Aa_aA": Aa_aA/pop_size, "aa": aa/pop_size}
 
 
-parent = ["Aa"] * 100
-f1_gen = F1(parent)
-print(frequency_count(f1_gen))
+def p_frequency(children):
+    frequencies = frequency_count(children)
+    p = frequencies["AA"] + 0.5 * frequencies["Aa_aA"]
+    return p
+
+
+def run_simulation(parents, n_generations: int):
+    frequencies = []
+    frequencies.append(frequency_count(parents))
+    for i in range(n_generations):
+        child_gen = next_generation(parents)
+        frequencies.append(frequency_count(child_gen))
+        parents = child_gen
+    return frequencies
+
+y = []
+for entry in run_simulation(parents(100), 400):
+
+    y.append(entry["AA"] + 0.5 * entry["Aa_aA"])
+pl.plot(range(len(y)), y)
+pl.show()
+
+
+
+
 
